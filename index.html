@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Solar — Close $500k+ Deals on Autopilot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+    .glow { box-shadow: 0 0 60px rgba(59, 130, 246, 0.15); }
+    .panel-overlay { background: linear-gradient(45deg, rgba(34, 197, 94, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%); }
+  </style>
+</head>
+<body class="bg-slate-950 text-white">
+
+  <!-- Navigation -->
+  <nav class="border-b border-slate-800 sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="text-2xl font-800 bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">
+        OpenClaw
+      </div>
+      <button onclick="document.getElementById('cta-modal').classList.remove('hidden')" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-600 transition">
+        Get Started
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-gradient py-24 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl md:text-6xl font-800 mb-6 leading-tight">
+        Commercial solar sales on <span class="bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">autopilot</span>
+      </h1>
+      <p class="text-xl text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto">
+        Prospects see their own warehouse, their own savings, their own panel layout. No more cold email. Only warm owners ready to buy.
+      </p>
+      <button onclick="document.getElementById('cta-modal').classList.remove('hidden')" class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-8 py-4 rounded-lg font-700 text-lg transition transform hover:scale-105">
+        See the System
+      </button>
+    </div>
+  </section>
+
+  <!-- The Problem -->
+  <section class="py-20 px-6 bg-slate-900/50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-800 mb-12 text-center">The Problem Solar Teams Face</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
+          <div class="text-4xl font-800 text-blue-400 mb-4">80%</div>
+          <p class="text-lg font-600 mb-3">Prospecting vs Selling</p>
+          <p class="text-slate-300">Reps waste months chasing the wrong people because buildings are owned by LLCs, not the tenant running the business.</p>
+        </div>
+        <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
+          <div class="text-4xl font-800 text-blue-400 mb-4">Cold</div>
+          <p class="text-lg font-600 mb-3">Leads Die Fast</p>
+          <p class="text-slate-300">By the time you figure out who actually signs the check, the lead is dead. Generic cold email gets deleted in seconds.</p>
+        </div>
+        <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-8">
+          <div class="text-4xl font-800 text-blue-400 mb-4">$0</div>
+          <p class="text-lg font-600 mb-3">Without Proof</p>
+          <p class="text-slate-300">Prospects need to see their own building with real panels. Stock images don't sell $500k deals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-800 mb-16 text-center">How OpenClaw Works</h2>
+
+      <div class="space-y-12">
+        <!-- Step 1 -->
+        <div class="flex gap-8 items-start">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-600 font-800">1</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-700 mb-2">Find the Right Roofs</h3>
+            <p class="text-slate-300 text-lg">
+              Scrape county records for commercial buildings >50k sqft. Filter by use code (warehouse, distribution, cold storage). Score each roof automatically.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex gap-8 items-start">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-600 font-800">2</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-700 mb-2">Analyze the Actual Roof</h3>
+            <p class="text-slate-300 text-lg">
+              Call Google Solar API, get back exact panel positions, azimuth, energy output per panel. This isn't photoshopped. It's engineer-grade.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex gap-8 items-start">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-600 font-800">3</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-700 mb-2">Render the Panels on Their Building</h3>
+            <p class="text-slate-300 text-lg">
+              Project every panel lat/lng to pixel coordinates on satellite imagery. Owner sees their warehouse from above with real installer-grade layout.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flex gap-8 items-start">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-600 font-800">4</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-700 mb-2">Pierce the LLC to the Real Human</h3>
+            <p class="text-slate-300 text-lg">
+              Parcel record shows LLC? We find the actual owner. Cross-check LinkedIn, enrich email, find mobile. You email the person who signs the check.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="flex gap-8 items-start">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-600 font-800">5</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-700 mb-2">Generate Personalized Microsite</h3>
+            <p class="text-slate-300 text-lg">
+              Clone template, inject satellite render, owner name, company logo, 25-year savings, federal ITC. Deploy to [theircompany].openclawsolar.com
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="flex gap-8 items-start">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-600 font-800">6</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-700 mb-2">Multi-Channel Outreach</h3>
+            <p class="text-slate-300 text-lg">
+              Email day 0, Loom day 3, LinkedIn day 5, SMS day 7, handwritten letter day 10. Inbox classifier handles replies automatically.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="flex gap-8 items-start">
+          <div class="flex-shrink-0">
+            <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-blue-600 font-800">7</div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-700 mb-2">Book Calls on Autopilot</h3>
+            <p class="text-slate-300 text-lg">
+              Interested replies auto-get calendar link. Wrong person? Re-enrich at parent company. Booked call drops into your calendar with full context.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Render (Mockup) -->
+  <section class="py-20 px-6 bg-slate-900/50">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-800 mb-4 text-center">What Your Prospect Sees</h2>
+      <p class="text-center text-slate-300 mb-12 text-lg">
+        Satellite image + real panel layout + their name + savings. No "is this a sales pitch?" moment.
+      </p>
+
+      <div class="relative rounded-2xl overflow-hidden glow border border-slate-700 bg-slate-800/30 h-96 flex items-center justify-center panel-overlay">
+        <div class="text-center">
+          <svg class="w-24 h-24 mx-auto mb-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21l-7-5m0 0l-7 5m7-5v8m0-8l-7 5m7-5l7 5" />
+          </svg>
+          <p class="text-slate-400 font-600">Your warehouse from above</p>
+          <p class="text-slate-500 text-sm mt-2">Satellite imagery + engineer-grade panel layout</p>
+        </div>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+          <p class="text-sm text-slate-400 mb-2">ENERGY OUTPUT</p>
+          <p class="text-3xl font-800 text-green-400">1.2M kWh</p>
+          <p class="text-slate-300 mt-1">Over 25 years</p>
+        </div>
+        <div class="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+          <p class="text-sm text-slate-400 mb-2">TOTAL SAVINGS</p>
+          <p class="text-3xl font-800 text-green-400">$9.1M</p>
+          <p class="text-slate-300 mt-1">After federal ITC</p>
+        </div>
+        <div class="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+          <p class="text-sm text-slate-400 mb-2">PANEL COUNT</p>
+          <p class="text-3xl font-800 text-blue-400">1,847</p>
+          <p class="text-slate-300 mt-1">Engineer approved</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-800 mb-12 text-center">What You See Every Morning</h2>
+      <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8">
+        <p class="text-slate-400 text-sm font-600 mb-4">SLACK DIGEST</p>
+        <div class="space-y-3 font-mono text-sm">
+          <p class="text-green-400">✓ 12 new buildings analyzed overnight</p>
+          <p class="text-green-400">✓ 4 owners reached</p>
+          <p class="text-green-400">✓ 1 reply</p>
+          <p class="text-blue-400 font-700">→ 1 call booked for tomorrow at 2pm</p>
+          <p class="text-slate-300 mt-4">Matt Dircks (Dircks Logistics) • 4340 W Mohave St • $9.1M savings</p>
+        </div>
+      </div>
+      <p class="text-center text-slate-300 text-lg mt-8">
+        You show up, pitch, close.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing Callout -->
+  <section class="py-20 px-6 bg-slate-900/50">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-800 mb-8">The Math</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <p class="text-slate-400 text-sm font-600 mb-2">SETUP</p>
+          <p class="text-2xl font-700">One-time</p>
+          <p class="text-slate-300 text-sm mt-2">Configure for your service area</p>
+        </div>
+        <div>
+          <p class="text-slate-400 text-sm font-600 mb-2">MONTHLY</p>
+          <p class="text-2xl font-700">Recurring</p>
+          <p class="text-slate-300 text-sm mt-2">Scales with volume analyzed</p>
+        </div>
+        <div>
+          <p class="text-slate-400 text-sm font-600 mb-2">PAYBACK</p>
+          <p class="text-2xl font-700 text-green-400">1 deal</p>
+          <p class="text-slate-300 text-sm mt-2">Pays for system 10x over</p>
+        </div>
+      </div>
+      <p class="text-slate-300 text-lg mt-12 leading-relaxed">
+        At <span class="font-700 text-blue-400">$500k+ per deal</span> and <span class="font-700 text-blue-400">3-5% close rates</span> on warm owner replies, the math is obvious.
+      </p>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-800 mb-6">Ready to Flip Your Pipeline?</h2>
+      <p class="text-xl text-slate-300 mb-8">
+        Join solar teams closing commercial deals on autopilot.
+      </p>
+      <button onclick="document.getElementById('cta-modal').classList.remove('hidden')" class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-8 py-4 rounded-lg font-700 text-lg transition transform hover:scale-105">
+        Get Early Access
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-12 px-6 bg-slate-900/50">
+    <div class="max-w-4xl mx-auto text-center text-slate-400">
+      <p>OpenClaw Solar — Close $500k+ commercial installs on autopilot</p>
+      <p class="text-sm mt-4">Built for solar teams who want to stop chasing and start closing</p>
+    </div>
+  </footer>
+
+  <!-- CTA Modal -->
+  <div id="cta-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-8 max-w-md w-full">
+      <h3 class="text-3xl font-800 mb-6">Get Early Access</h3>
+      <form onsubmit="handleSubmit(event)" class="space-y-4">
+        <input type="text" placeholder="Your name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+        <input type="email" placeholder="Email address" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+        <input type="text" placeholder="Company name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+        <textarea placeholder="Service area (city, state or zip codes)" rows="3" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 resize-none"></textarea>
+        <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-6 py-3 rounded-lg font-700 transition">
+          Request Demo
+        </button>
+      </form>
+      <button onclick="document.getElementById('cta-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-300 mt-4 text-sm">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Thanks! We'll be in touch soon.');
+      document.getElementById('cta-modal').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
