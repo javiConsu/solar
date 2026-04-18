@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Solar Renderer — Live Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY_HERE"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      aspect-ratio: 1;
+    }
+    #satelliteImage {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    #panelOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+    }
+    .panel-rect {
+      fill: rgba(34, 197, 94, 0.7);
+      stroke: rgba(34, 197, 94, 1);
+      stroke-width: 1;
+      filter: drop-shadow(0 0 2px rgba(34, 197, 94, 0.5));
+    }
+    .stats-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-white">
+
+  <div class="min-h-screen py-12 px-6">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Header -->
+      <div class="mb-12">
+        <h1 class="text-5xl font-800 mb-4">
+          Solar Panel Layout <span class="text-green-400">Renderer</span>
+        </h1>
+        <p class="text-slate-300 text-lg">
+          Enter a commercial building address. We'll pull satellite imagery, calculate panel positions using Google Solar API data, and render the exact layout your prospect would see.
+        </p>
+      </div>
+
+      <!-- Input Controls -->
+      <div class="bg-slate-900/50 border border-slate-700 rounded-2xl p-8 mb-12">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-600 text-slate-300 mb-2">Building Address</label>
+            <input
+              type="text"
+              id="addressInput"
+              placeholder="e.g., 4340 W Mohave St, Phoenix, AZ"
+              value="4340 W Mohave St, Phoenix, AZ"
+              class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            >
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-600 text-slate-300 mb-2">Latitude</label>
+              <input
+                type="number"
+                id="latInput"
+                step="0.0001"
+                value="33.4484"
+                class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500"
+              >
+            </div>
+            <div>
+              <label class="block text-sm font-600 text-slate-300 mb-2">Longitude</label>
+              <input
+                type="number"
+                id="lngInput"
+                step="0.0001"
+                value="-112.0742"
+                class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500"
+              >
+            </div>
+            <div>
+              <label class="block text-sm font-600 text-slate-300 mb-2">Zoom Level</label>
+              <input
+                type="number"
+                id="zoomInput"
+                min="17"
+                max="22"
+                value="19"
+                class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500"
+              >
+            </div>
+          </div>
+
+          <button
+            onclick="renderPanels()"
+            class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 px-6 py-3 rounded-lg font-700 transition"
+          >
+            Render Panel Layout
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas -->
+      <div class="mb-12">
+        <div class="canvas-container border border-slate-700 bg-slate-800 rounded-2xl shadow-2xl">
+          <img id="satelliteImage" src="" alt="Satellite imagery loading...">
+          <svg id="panelOverlay" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice"></svg>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid md:grid-cols-4 gap-6 mb-12">
+        <div class="stats-card rounded-xl p-6">
+          <p class="text-sm text-slate-400 font-600 mb-2">PANELS RENDERED</p>
+          <p class="text-3xl font-800 text-green-400" id="panelCount">0</p>
+        </div>
+        <div class="stats-card rounded-xl p-6">
+          <p class="text-sm text-slate-400 font-600 mb-2">USABLE AREA</p>
+          <p class="text-3xl font-800 text-blue-400" id="usableArea">0</p>
+          <p class="text-xs text-slate-400 mt-1">sq ft (top 70%)</p>
+        </div>
+        <div class="stats-card rounded-xl p-6">
+          <p class="text-sm text-slate-400 font-600 mb-2">ANNUAL OUTPUT</p>
+          <p class="text-3xl font-800 text-green-400" id="annualOutput">0</p>
+          <p class="text-xs text-slate-400 mt-1">kWh/year</p>
+        </div>
+        <div class="stats-card rounded-xl p-6">
+          <p class="text-sm text-slate-400 font-600 mb-2">25Y SAVINGS</p>
+          <p class="text-3xl font-800 text-green-400" id="savings">$0</p>
+          <p class="text-xs text-slate-400 mt-1">post-ITC</p>
+        </div>
+      </div>
+
+      <!-- Demo Data Info -->
+      <div class="bg-slate-900/50 border border-slate-700 rounded-2xl p-8">
+        <h2 class="text-2xl font-700 mb-4">Demo Notes</h2>
+        <ul class="space-y-3 text-slate-300">
+          <li><strong>API Key:</strong> Replace YOUR_API_KEY_HERE in the script tag with your Google Maps API key (needs Static Maps + Solar API)</li>
+          <li><strong>Satellite Image:</strong> Pulls from Google Static Maps at the given lat/lng and zoom level</li>
+          <li><strong>Panel Data:</strong> Demo uses hardcoded panel array. In production, this comes from Google Solar API's buildingInsights:findClosest</li>
+          <li><strong>Web Mercator:</strong> Converts lat/lng panel positions to pixel coordinates using Web Mercator projection math</li>
+          <li><strong>Top 70%:</strong> Renders only the top 70% of panels by energy output (matching real installer behavior)</li>
+          <li><strong>Try it:</strong> The demo address is Dircks Logistics in Phoenix. Change lat/lng and address to test any building</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Web Mercator projection math
+    class WebMercator {
+      static TILE_SIZE = 256;
+
+      static latlngToPoint(latLng, zoom) {
+        const siny = Math.sin((latLng.lat * Math.PI) / 180);
+        const y = Math.log((1 + siny) / (1 - siny)) / 2;
+        const scale = this.TILE_SIZE * Math.pow(2, zoom);
+        const x = (scale / (2 * Math.PI)) * (((latLng.lng * Math.PI) / 180) + Math.PI);
+        const yMercator = (scale / (2 * Math.PI)) * (Math.PI - y);
+        return { x, y: yMercator };
+      }
+
+      static pointToLatLng(x, y, zoom) {
+        const scale = this.TILE_SIZE * Math.pow(2, zoom);
+        const lng = ((2 * Math.PI * x) / scale) - Math.PI;
+        const y2 = Math.PI - ((2 * Math.PI * y) / scale);
+        const lat = 2 * Math.atan(Math.exp(y2)) - Math.PI / 2;
+        return {
+          lat: (lat * 180) / Math.PI,
+          lng: (lng * 180) / Math.PI
+        };
+      }
+
+      static getPixelBounds(centerLatLng, zoom, imageSize = 800) {
+        const centerPoint = this.latlngToPoint(centerLatLng, zoom);
+        const halfSize = imageSize / 2;
+
+        return {
+          north: this.pointToLatLng(centerPoint.x, centerPoint.y - halfSize, zoom).lat,
+          south: this.pointToLatLng(centerPoint.x, centerPoint.y + halfSize, zoom).lat,
+          west: this.pointToLatLng(centerPoint.x - halfSize, centerPoint.y, zoom).lng,
+          east: this.pointToLatLng(centerPoint.x + halfSize, centerPoint.y, zoom).lng,
+        };
+      }
+
+      static latLngToPixel(latLng, centerLatLng, zoom, imageSize = 800) {
+        const centerPoint = this.latlngToPoint(centerLatLng, zoom);
+        const point = this.latlngToPoint(latLng, zoom);
+        const halfSize = imageSize / 2;
+
+        const x = (point.x - centerPoint.x) + halfSize;
+        const y = (point.y - centerPoint.y) + halfSize;
+
+        return { x, y };
+      }
+    }
+
+    // Demo panel data (in production, comes from Google Solar API)
+    function generateDemoPanels(centerLat, centerLng) {
+      const panels = [];
+      const panelWidth = 1.045 / 111000; // meters to degrees
+      const panelHeight = 1.879 / 111000;
+
+      // Simulate a 100x100m flat roof with panels
+      const roofSize = 0.003; // ~300m in degrees
+      const panelsPerRow = Math.floor(roofSize / panelWidth);
+      const panelsPerCol = Math.floor(roofSize / panelHeight);
+
+      for (let i = 0; i < panelsPerRow; i++) {
+        for (let j = 0; j < panelsPerCol; j++) {
+          const lat = centerLat - (roofSize / 2) + (i * panelWidth);
+          const lng = centerLng - (roofSize / 2) + (j * panelHeight);
+
+          panels.push({
+            lat,
+            lng,
+            azimuth: 180, // South-facing
+            width: panelWidth,
+            height: panelHeight,
+            energyOutput: 400 + Math.random() * 50, // kWh/year variation
+            panelWidth: 1.045,
+            panelHeight: 1.879
+          });
+        }
+      }
+
+      // Sort by energy output and take top 70%
+      panels.sort((a, b) => b.energyOutput - a.energyOutput);
+      return panels.slice(0, Math.floor(panels.length * 0.7));
+    }
+
+    function renderPanels() {
+      const address = document.getElementById('addressInput').value;
+      const lat = parseFloat(document.getElementById('latInput').value);
+      const lng = parseFloat(document.getElementById('lngInput').value);
+      const zoom = parseInt(document.getElementById('zoomInput').value);
+
+      if (!lat || !lng) {
+        alert('Please enter valid latitude and longitude');
+        return;
+      }
+
+      const centerLatLng = { lat, lng };
+      const imageSize = 800;
+
+      // Load satellite image from Google Static Maps
+      const staticMapUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${lat},${lng}&zoom=${zoom}&size=${imageSize}x${imageSize}&maptype=satellite&key=YOUR_API_KEY_HERE`;
+
+      const img = document.getElementById('satelliteImage');
+      img.src = staticMapUrl;
+      img.onerror = () => {
+        // Fallback: generate gradient image if API key missing
+        const canvas = document.createElement('canvas');
+        canvas.width = imageSize;
+        canvas.height = imageSize;
+        const ctx = canvas.getContext('2d');
+
+        // Create a satellite-like gradient
+        const grad = ctx.createLinearGradient(0, 0, imageSize, imageSize);
+        grad.addColorStop(0, '#1a4d1f');
+        grad.addColorStop(0.5, '#2d6b2f');
+        grad.addColorStop(1, '#1a4d1f');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, imageSize, imageSize);
+
+        // Add some noise
+        const imageData = ctx.getImageData(0, 0, imageSize, imageSize);
+        const data = imageData.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const noise = Math.random() * 30;
+          data[i] += noise;
+          data[i + 1] += noise;
+          data[i + 2] += noise;
+        }
+        ctx.putImageData(imageData, 0, 0);
+
+        img.src = canvas.toDataURL();
+      };
+
+      // Generate demo panels
+      const panels = generateDemoPanels(lat, lng);
+
+      // Render SVG overlay
+      const svg = document.getElementById('panelOverlay');
+      svg.innerHTML = '';
+
+      let totalEnergy = 0;
+      const panelPixelWidth = 15; // Visual size on screen
+      const panelPixelHeight = 25;
+
+      panels.forEach((panel) => {
+        const pixelPos = WebMercator.latLngToPixel(panel.lat, panel.lng, zoom, imageSize);
+
+        // Create group for rotation
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${pixelPos.x},${pixelPos.y}) rotate(${panel.azimuth})`);
+
+        // Panel rect
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', -panelPixelWidth / 2);
+        rect.setAttribute('y', -panelPixelHeight / 2);
+        rect.setAttribute('width', panelPixelWidth);
+        rect.setAttribute('height', panelPixelHeight);
+        rect.setAttribute('class', 'panel-rect');
+
+        g.appendChild(rect);
+        svg.appendChild(g);
+
+        totalEnergy += panel.energyOutput;
+      });
+
+      // Update stats
+      const panelCount = panels.length;
+      const annualOutput = Math.round(totalEnergy);
+      const roofArea = panelCount * 1.045 * 1.879 / 10.764; // sqft
+      const costPerKwh = 0.13; // average US rate
+      const federalITC = 0.30; // 30% ITC
+      const savingsPerYear = annualOutput * costPerKwh;
+      const totalSavings25Y = Math.round(savingsPerYear * 25 * (1 + federalITC));
+
+      document.getElementById('panelCount').textContent = panelCount.toLocaleString();
+      document.getElementById('usableArea').textContent = Math.round(roofArea).toLocaleString();
+      document.getElementById('annualOutput').textContent = annualOutput.toLocaleString();
+      document.getElementById('savings').textContent = '$' + totalSavings25Y.toLocaleString();
+    }
+
+    // Render on load
+    window.addEventListener('load', () => {
+      setTimeout(() => renderPanels(), 500);
+    });
+
+    // Allow re-render on input change
+    document.getElementById('zoomInput').addEventListener('change', renderPanels);
+  </script>
+
+</body>
+</html>
